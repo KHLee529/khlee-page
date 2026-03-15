@@ -1,0 +1,77 @@
+{
+  "education": [
+    {
+      "school": "National Taiwan University, Taiwan",
+      "degree": "M.S. Mechanical Engineering",
+      "startDate": "Feb. 2022",
+      "endDate": "Sep. 2024",
+      "description": ""
+    },
+    {
+      "school": "Karlsruhe Institute of Technology, Germany",
+      "degree": "Exchange Student",
+      "startDate": "Mar. 2024",
+      "endDate": "Sep. 2024",
+      "description": ""
+    },
+    {
+      "school": "National Taiwan University",
+      "degree": "B.S. Mechanical Engineering",
+      "startDate": "Sep. 2016",
+      "endDate": "Feb. 2020",
+      "description": ""
+    }
+  ],
+  "experience": [
+    {
+      "company": "Syntec Technology Co. Ltd.",
+      "position": "Software Engineer",
+      "startDate": "Oct. 2024",
+      "endDate": "Present",
+      "link": "https://www.syntecclub.com/",
+      "description": [
+        "Developed and maintained the embedded software application platform of CNC machine controllers",
+        "Building up platform infrastructure for newly designed controller variable system, including variable dispatching subsystem, integrating variable manipulation into software PLC compiler and executor",
+        "Set up CI handling automatic testing and publishing into a repository with multiple sub-projects, with conditioning execution setting based on content modified and user input",
+        "Integrated SQLite database system for permanent data storage for data persistency and scalability"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Open Source Project: Modmesh",
+      "role": "Contributor",
+      "startDate": "Feb. 2025",
+      "endDate": "Present",
+      "link": "https://github.com/solvcon/modmesh",
+      "description": [
+        "Integrated SIMD instructions to accelerate arithmetic operations of internal array library with user-friendly interface exposed in Python using Pybind11 which is benchmarked to have similar speed with Numpy, the most common numeric library of Python language",
+        "Presented the development experience in PyCON JP 2025 (Title: <a href='https://2025.pycon.jp/en/timetable/talk/CHWSGG'>How Fast Can We Go? Build a NumPy-Like Backend in C++ with Python Bindings</a>)"
+      ]
+    },
+    {
+      "name": "Sciwork: Open source community (Code for science)",
+      "role": "Event Organizer",
+      "startDate": "Feb. 2025",
+      "endDate": "Present",
+      "link": "https://sciwork.dev",
+      "description": [
+        "Organized a <a href=\"https://conf2025.sciwork.dev\">2-day annual community conference</a> campaign composing of 12 technical talks, 2 hand-on workshops and code sprint which had 50+ participants",
+        "Support operation and logistics in weekly and monthly events"
+      ]
+    }
+  ],
+  "skills": [
+    "Modern C++",
+    "C Language",
+    "Python",
+    "Linux"
+  ],
+  "languages": [
+    "Mandarin Chinese (Native)",
+    "English (Proficient)",
+    "Japanese (Daily Life)",
+    "Korean (Beginner)",
+    "German (Beginner)"
+  ]
+}

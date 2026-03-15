@@ -1,0 +1,126 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post, allPosts: posts },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const allPosts = await getCollection("blog");
+
+let seriesPosts: any[] = [];
+if (post.data.series) {
+  seriesPosts = allPosts
+    .filter((p) => p.data.series === post.data.series)
+    .sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf()); // oldest first for reading order
+}
+---
+
+<Layout title={`${post.data.title} | KHLee's Page`}>
+  <article class="max-w-3xl mx-auto py-8">
+    <header
+      class="mb-10 text-center animate-in fade-in slide-in-from-bottom-4 duration-500"
+    >
+      <div
+        class="flex items-center justify-center gap-3 mb-4 text-sm font-medium"
+      >
+        <a
+          href={`/blog/category/${post.data.category.toLowerCase()}`}
+          class="text-[var(--color-primary)] hover:underline uppercase tracking-wider"
+        >
+          {post.data.category}
+        </a>
+        <span class="text-[var(--color-text-muted)]">•</span>
+        <time class="text-[var(--color-text-muted)]">
+          {
+            post.data.pubDate.toLocaleDateString("en-US", {
+              month: "long",
+              day: "numeric",
+              year: "numeric",
+            })
+          }
+        </time>
+      </div>
+      <h1
+        class="text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--color-text-base)] mb-6 leading-tight"
+      >
+        {post.data.title}
+      </h1>
+      {
+        post.data.series && (
+          <div class="mt-6 inline-block text-left w-full max-w-xl mx-auto">
+            <details class="group bg-[var(--color-bg-subtle)] border border-[var(--color-border-base)] rounded-xl [&_summary::-webkit-details-marker]:hidden transition-all shadow-sm">
+              <summary class="flex cursor-pointer items-center justify-between gap-1.5 rounded-xl p-4 font-medium text-[var(--color-text-base)]">
+                <span class="flex items-center gap-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="text-[var(--color-primary)]"
+                  >
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                  </svg>
+                  Part of Series: {post.data.series} ({seriesPosts.length}{" "}
+                  parts)
+                </span>
+                <svg
+                  class="h-5 w-5 shrink-0 transition duration-300 group-open:-rotate-180 text-[var(--color-text-muted)]"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </summary>
+              <div class="border-t border-[var(--color-border-base)] p-4 text-left">
+                <ul class="flex flex-col gap-3">
+                  {seriesPosts.map((p, index) => (
+                    <li class="flex items-start gap-3">
+                      <span class="text-[var(--color-text-muted)] font-mono text-sm mt-0.5">
+                        {index + 1}.
+                      </span>
+                      <a
+                        href={`/blog/${p.id}`}
+                        class={`hover:text-[var(--color-primary)] transition-colors ${
+                          p.id === post.id
+                            ? "text-[var(--color-primary)] font-bold"
+                            : "text-[var(--color-text-base)]"
+                        }`}
+                      >
+                        {p.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          </div>
+        )
+      }
+    </header>
+
+    <div
+      class="prose prose-lg max-w-none text-[var(--color-text-base)] prose-headings:text-[var(--color-text-base)] prose-headings:font-bold prose-a:text-[var(--color-primary)] hover:prose-a:opacity-80 prose-blockquote:border-l-4 prose-blockquote:border-l-[var(--color-primary)] prose-blockquote:bg-[var(--color-bg-subtle)] prose-blockquote:p-4 prose-blockquote:text-[var(--color-text-muted)] prose-blockquote:not-italic prose-blockquote:rounded-r-lg prose-strong:text-[var(--color-text-base)] prose-li:marker:text-[var(--color-text-muted)]"
+    >
+      <Content />
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,66 @@
+---
+interface TimelineItem {
+  title: string;
+  subtitle: string;
+  dateRange: string;
+  description?: string | string[];
+  link?: string;
+}
+
+interface Props {
+  items: TimelineItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="relative border-l border-[var(--color-border-base)] ml-3 md:ml-4">
+  {items.map((item, index) => (
+    <div class="mb-10 ml-6 md:ml-8 animate-in fade-in slide-in-from-left-4 duration-500 fill-mode-both" style={`animation-delay: ${index * 100}ms`}>
+      <span class="absolute flex items-center justify-center w-4 h-4 rounded-full -left-2 ring-4 ring-[var(--color-bg-base)] bg-[var(--color-primary)] shadow-sm">
+      </span>
+      <h3 class="flex items-center mb-1 text-lg font-bold text-[var(--color-text-base)]">
+        {item.link ? (
+          <a href={item.link} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--color-primary)] transition-colors inline-flex items-center gap-1">
+            {item.title}
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-70"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </a>
+        ) : (
+          item.title
+        )}
+      </h3>
+      <time class="block mb-2 text-sm font-normal leading-none text-[var(--color-text-muted)]">
+        {item.dateRange}
+      </time>
+      <div class="mb-2 text-base font-semibold text-[var(--color-primary)] opacity-90">
+        {item.subtitle}
+      </div>
+      {Array.isArray(item.description) ? (
+        <ul class="list-disc list-inside text-sm text-[var(--color-text-muted)] mt-3 space-y-1.5 pl-1 leading-relaxed border-l-2 border-[var(--color-bg-subtle)] md:border-none md:pl-0">
+          {item.description.map(desc => (
+             <li set:html={desc} class="timeline-description"></li>
+          ))}
+        </ul>
+      ) : item.description ? (
+        <p class="text-sm font-normal text-[var(--color-text-muted)] mt-3 leading-relaxed timeline-description" set:html={item.description}>
+        </p>
+      ) : null}
+    </div>
+  ))}
+</div>
+
+<style>
+  /* Style links within the description */
+  div.prose :global(a),
+  :global(.timeline-description a) {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: opacity 0.2s ease;
+  }
+
+  div.prose :global(a:hover),
+  :global(.timeline-description a:hover) {
+    opacity: 0.8;
+  }
+</style>

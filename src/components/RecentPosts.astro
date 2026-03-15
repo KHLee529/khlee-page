@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog');
+const recentPosts = allPosts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4); // Show top 4 recent posts
+---
+
+<section class="py-12 border-t border-[var(--color-border-base)] mt-8 animate-in fade-in slide-in-from-bottom-6 duration-700 delay-150 fill-mode-both">
+  <div class="flex justify-between items-end mb-8">
+    <h2 class="text-3xl font-bold tracking-tight text-[var(--color-text-base)]">Recent Posts</h2>
+    <a href="/blog" class="text-sm font-medium text-[var(--color-primary)] hover:underline">View all posts &rarr;</a>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {recentPosts.length === 0 ? (
+      <p class="text-[var(--color-text-muted)] col-span-2">No posts found.</p>
+    ) : (
+      recentPosts.map(post => (
+        <a href={`/blog/${post.id}`} class="group flex flex-col p-6 rounded-2xl bg-[var(--color-bg-subtle)] border border-[var(--color-border-base)] hover:border-[var(--color-primary)] hover:shadow-md transition-all">
+          <div class="flex items-center gap-3 mb-3 text-sm">
+            <span class="px-2.5 py-1 rounded bg-[var(--color-text-base)] text-[var(--color-bg-base)] text-xs font-semibold uppercase tracking-wider">
+              {post.data.category}
+            </span>
+            <span class="text-[var(--color-text-muted)]">
+              {post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            </span>
+          </div>
+          <h3 class="text-xl font-bold mb-2 group-hover:text-[var(--color-primary)] transition-colors line-clamp-2">
+            {post.data.title}
+          </h3>
+          <p class="text-[var(--color-text-muted)] line-clamp-3 text-sm leading-relaxed flex-grow">
+             {post.data.description}
+          </p>
+        </a>
+      ))
+    )}
+  </div>
+</section>

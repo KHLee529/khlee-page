@@ -1,0 +1,27 @@
+---
+interface Props {
+  categories: string[];
+  activeCategory: string;
+}
+
+const { categories, activeCategory } = Astro.props;
+---
+
+<div class="flex flex-wrap gap-2 mb-8 border-b border-[var(--color-border-base)] pb-px relative mt-4">
+  {categories.map(category => {
+    const isActive = category === activeCategory;
+    const href = category === 'All' ? '/blog' : `/blog/category/${category.toLowerCase()}`;
+    return (
+      <a 
+        href={href}
+        class={`px-4 py-2.5 text-sm font-bold transition-all border-b-2 -mb-px ${
+          isActive 
+            ? 'text-[var(--color-primary)] border-[var(--color-primary)]' 
+            : 'text-[var(--color-text-muted)] border-transparent hover:text-[var(--color-text-base)] hover:border-[var(--color-border-base)]'
+        }`}
+      >
+        {category}
+      </a>
+    )
+  })}
+</div>

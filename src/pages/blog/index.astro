@@ -1,0 +1,139 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CategoryTabs from '../../components/CategoryTabs.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+// Group posts by series
+const postsBySeries = sortedPosts.reduce((acc, post) => {
+  const series = post.data.series || 'None';
+  if (!acc[series]) acc[series] = [];
+  acc[series].push(post);
+  return acc;
+}, {} as Record<string, any[]>);
+
+// Get unique categories
+const categories = ['All', ...new Set(allPosts.map(post => post.data.category))];
+---
+
+<Layout title="Blog | KHLee's Page">
+  <div class="mb-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <h1 class="text-4xl font-extrabold tracking-tight text-[var(--color-text-base)] mb-4">Blog</h1>
+    <p class="text-lg text-[var(--color-text-muted)]">Thoughts, tutorials, and notes.</p>
+  </div>
+
+  <CategoryTabs categories={categories} activeCategory="All" />
+
+  <div class="flex justify-end mb-6">
+    <button id="view-toggle" class="text-sm px-4 py-2 rounded-lg bg-[var(--color-bg-subtle)] border border-[var(--color-border-base)] text-[var(--color-text-base)] hover:border-[var(--color-primary)] transition-all flex items-center gap-2 shadow-sm font-medium">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+      <span id="view-toggle-text">Group by Series</span>
+    </button>
+  </div>
+
+  <div id="flat-view" class="grid gap-6">
+    {sortedPosts.length === 0 ? (
+      <p class="text-[var(--color-text-muted)] text-center py-10">No posts found.</p>
+    ) : (
+      sortedPosts.map(post => (
+        <a href={`/blog/${post.id}`} class="group flex flex-col md:flex-row gap-4 p-6 rounded-2xl bg-[var(--color-bg-subtle)] border border-[var(--color-border-base)] hover:border-[var(--color-primary)] hover:shadow-md transition-all">
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-2 text-sm">
+              <span class="text-[var(--color-primary)] font-semibold uppercase tracking-wider">
+                {post.data.category}
+              </span>
+              <span class="text-[var(--color-text-muted)]">
+                {post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              </span>
+            </div>
+            <h2 class="text-2xl font-bold mb-2 group-hover:text-[var(--color-primary)] transition-colors">
+              {post.data.title}
+            </h2>
+            {post.data.series && (
+              <div class="mb-3 flex items-center gap-1.5 opacity-80">
+                <span class="text-sm font-medium text-[var(--color-text-muted)]">
+                  Series: <span class="text-[var(--color-text-base)]">{post.data.series}</span>
+                </span>
+              </div>
+            )}
+            <p class="text-[var(--color-text-muted)] mt-2 leading-relaxed">
+               {post.data.description}
+            </p>
+          </div>
+        </a>
+      ))
+    )}
+  </div>
+
+  <div id="grouped-view" class="hidden flex-col gap-10">
+    {Object.entries(postsBySeries).map(([series, seriesPosts]) => (
+      <div>
+        {series !== 'None' && (
+          <h2 class="text-2xl font-bold mb-4 pb-2 border-b border-[var(--color-border-base)] flex items-center gap-2 text-[var(--color-text-base)]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--color-primary)]"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+            Series: {series}
+          </h2>
+        )}
+        <div class="grid gap-6">
+          {seriesPosts.map(post => (
+            <a href={`/blog/${post.id}`} class="group flex flex-col md:flex-row gap-4 p-6 rounded-2xl bg-[var(--color-bg-subtle)] border border-[var(--color-border-base)] hover:border-[var(--color-primary)] hover:shadow-md transition-all">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-2 text-sm">
+                  <span class="text-[var(--color-primary)] font-semibold uppercase tracking-wider">
+                    {post.data.category}
+                  </span>
+                  <span class="text-[var(--color-text-muted)]">
+                    {post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                  </span>
+                </div>
+                <h3 class="text-2xl font-bold mb-2 group-hover:text-[var(--color-primary)] transition-colors text-[var(--color-text-base)]">
+                  {post.data.title}
+                </h3>
+                <p class="text-[var(--color-text-muted)] mt-1">
+                   {post.data.description}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <script is:inline>
+    function setupBlogViewToggle() {
+      const btn = document.getElementById('view-toggle');
+      const flatView = document.getElementById('flat-view');
+      const groupedView = document.getElementById('grouped-view');
+      const toggleText = document.getElementById('view-toggle-text');
+      
+      if (!btn || !flatView || !groupedView) return;
+      
+      let isGrouped = false;
+      
+      // Remove old listeners to prevent duplicates on Astro page transition
+      const cloneBtn = btn.cloneNode(true);
+      btn.parentNode.replaceChild(cloneBtn, btn);
+      
+      cloneBtn.addEventListener('click', () => {
+        isGrouped = !isGrouped;
+        if (isGrouped) {
+          flatView.classList.add('hidden');
+          groupedView.classList.remove('hidden');
+          groupedView.classList.add('flex');
+          toggleText.innerText = "Sort by Date";
+        } else {
+          flatView.classList.remove('hidden');
+          groupedView.classList.add('hidden');
+          groupedView.classList.remove('flex');
+          toggleText.innerText = "Group by Series";
+        }
+      });
+    }
+    
+    setupBlogViewToggle();
+    document.addEventListener('astro:page-load', setupBlogViewToggle);
+  </script>
+</Layout>

@@ -1,0 +1,69 @@
+---
+---
+<button id="theme-toggle" class="p-2 rounded-lg bg-[var(--color-bg-subtle)] border border-[var(--color-border-base)] text-[var(--color-text-base)] hover:ring-2 hover:ring-[var(--color-primary)] transition-all flex items-center justify-center shadow-sm" aria-label="Toggle Theme">
+  <!-- Sun Icon (Light Mode) -->
+  <svg class="sun-icon hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+  
+  <!-- Moon Icon (Dark Mode) -->
+  <svg class="moon-icon hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+  
+  <!-- Book/Paper Icon (Paper Mode) -->
+  <svg class="paper-icon hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+</button>
+
+<script>
+  let isSetup = false;
+  
+  function setupThemeToggle() {
+    if (isSetup) return;
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    
+    // Cycle between light -> dark -> paper
+    const themes = ['light', 'dark', 'paper'];
+    
+    // Initialize icons
+    function updateIcons(theme: string) {
+      const sun = btn?.querySelector('.sun-icon');
+      const moon = btn?.querySelector('.moon-icon');
+      const paper = btn?.querySelector('.paper-icon');
+      
+      sun?.classList.add('hidden');
+      moon?.classList.add('hidden');
+      paper?.classList.add('hidden');
+      
+      if (theme === 'paper') {
+        paper?.classList.remove('hidden');
+      } else if (theme === 'dark') {
+        moon?.classList.remove('hidden');
+      } else {
+        sun?.classList.remove('hidden');
+      }
+    }
+
+    // Determine initial theme
+    let currentTheme = localStorage.getItem('theme');
+    if (!currentTheme) {
+      currentTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    
+    updateIcons(currentTheme);
+
+    btn.addEventListener('click', () => {
+      let current = document.documentElement.getAttribute('data-theme');
+      if (!current) current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      
+      const nextIndex = (themes.indexOf(current) + 1) % themes.length;
+      const nextTheme = themes[nextIndex];
+      
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      localStorage.setItem('theme', nextTheme);
+      updateIcons(nextTheme);
+    });
+    
+    isSetup = true;
+  }
+
+  setupThemeToggle();
+  document.addEventListener('astro:page-load', setupThemeToggle);
+</script>

@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Timeline from '../components/Timeline.astro';
+import { getCollection } from 'astro:content';
+
+const resumeData = await getCollection('resume');
+const data = resumeData[0].data;
+
+const educationItems = data.education.map(ed => ({
+  title: ed.school,
+  subtitle: ed.degree,
+  dateRange: `${ed.startDate} - ${ed.endDate}`,
+  description: ed.description,
+  link: ed.link
+}));
+
+const experienceItems = data.experience.map(ex => ({
+  title: ex.position,
+  subtitle: ex.company,
+  dateRange: `${ex.startDate} - ${ex.endDate}`,
+  description: ex.description,
+  link: ex.link
+}));
+
+const projectItems = data.projects.map(proj => ({
+  title: proj.name,
+  subtitle: proj.role,
+  dateRange: `${proj.startDate} - ${proj.endDate}`,
+  description: proj.description,
+  link: proj.link
+}));
+---
+
+<Layout title="Resume | KHLee's Page">
+  <div class="max-w-3xl mx-auto py-8 print:py-0 print:max-w-full">
+
+    <div class="print:block hidden mb-8 border-b border-black pb-4">
+      <h1 class="text-4xl font-bold text-black mb-2">Kuan-Hsien Lee</h1>
+      <p class="text-sm font-mono text-gray-800">Email: khlee870529@gmail.com | GitHub: github.com/KHLee529</p>
+    </div>
+
+    <section class="mb-14 print:mb-8">
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--color-text-base)] print:text-black mb-6 pb-2 border-b border-[var(--color-border-base)] print:border-black">
+        Work Experience
+      </h2>
+      <Timeline items={experienceItems} />
+    </section>
+
+    <section class="mb-14 print:mb-8">
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--color-text-base)] print:text-black mb-6 pb-2 border-b border-[var(--color-border-base)] print:border-black">
+        Projects
+      </h2>
+      <Timeline items={projectItems} />
+    </section>
+
+    <section class="mb-14 print:mb-8">
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--color-text-base)] print:text-black mb-6 pb-2 border-b border-[var(--color-border-base)] print:border-black">
+        Education
+      </h2>
+      <Timeline items={educationItems} />
+    </section>
+
+    <section class="print:mb-8">
+      <h2 class="text-2xl font-bold tracking-tight text-[var(--color-text-base)] print:text-black mb-6 pb-2 border-b border-[var(--color-border-base)] print:border-black">
+        Skills & Languages
+      </h2>
+      <div class="flex flex-col gap-6 print:gap-4">
+        <div>
+          <h3 class="text-lg font-semibold text-[var(--color-text-base)] print:text-black mb-3 print:mb-1">Technical Skills</h3>
+          <div class="flex flex-wrap gap-2">
+            {data.skills.map(skill => (
+              <span class="px-3 py-1 bg-[var(--color-bg-subtle)] print:bg-transparent print:border-gray-400 border border-[var(--color-border-base)] rounded-md text-sm font-medium text-[var(--color-text-muted)] print:text-black">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-[var(--color-text-base)] print:text-black mb-3 print:mb-1">Languages</h3>
+          <div class="flex flex-wrap gap-2">
+            {data.languages.map(lang => (
+              <span class="px-3 py-1 bg-[var(--color-bg-subtle)] print:bg-transparent print:border-gray-400 border border-[var(--color-border-base)] rounded-md text-sm font-medium text-[var(--color-text-muted)] print:text-black">
+                {lang}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex justify-end mt-8 print:hidden">
+      <a href="/resume.pdf" download="Kuan-Hsien_Lee_Resume.pdf" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md bg-[var(--color-bg-subtle)] border border-[var(--color-border-base)] text-[var(--color-text-base)] hover:ring-2 hover:ring-[var(--color-primary)] transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        Download PDF
+      </a>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,92 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const links = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'Resume', href: '/resume' }
+];
+---
+
+<header class="py-6 mb-8 border-b border-[var(--color-border-base)] print:hidden sticky top-0 bg-[var(--color-bg-base)]/90 backdrop-blur z-50 transition-colors">
+  <div class="container mx-auto max-w-4xl px-4 flex justify-between items-center font-sans">
+    <a href="/" class="text-3xl tracking-wide text-[var(--color-text-base)] hover:text-[var(--color-primary)] transition-colors z-20" style="font-family: 'Caveat', cursive;">
+      Kuan-Hsien Lee
+    </a>
+    
+    <div class="flex items-center gap-4 z-20">
+      <!-- Desktop Navigation -->
+      <nav class="hidden sm:flex items-center gap-6">
+        <ul class="flex gap-6 text-sm font-semibold">
+          {links.map(link => (
+            <li>
+              <a href={link.href} class="text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors">
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      
+      <div class="flex items-center gap-3">
+        <ThemeToggle />
+        
+        <!-- Mobile Menu Hamburger Button -->
+        <button id="mobile-menu-btn" class="sm:hidden p-2 rounded-lg bg-[var(--color-bg-subtle)] border border-[var(--color-border-base)] text-[var(--color-text-base)] hover:ring-2 hover:ring-[var(--color-primary)] transition-all flex items-center justify-center shadow-sm" aria-label="Toggle Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 menu-icon"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 close-icon hidden"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Dropdown -->
+<div id="mobile-menu" class="fixed inset-0 pt-[85px] bg-[var(--color-bg-base)]/80 backdrop-blur-md z-40 flex flex-col overflow-y-auto transition-all duration-400 ease-out opacity-0 pointer-events-none -translate-y-12">
+  <nav class="container mx-auto px-4 py-8">
+    <ul class="flex flex-col gap-6 text-lg font-bold text-center">
+      {links.map(link => (
+        <li>
+          <a href={link.href} class="block py-3 text-[var(--color-text-base)] hover:text-[var(--color-primary)] transition-colors border-b border-[var(--color-border-base)]">
+            {link.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<script>
+  function setupMobileMenu() {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const menuIcon = btn?.querySelector('.menu-icon');
+    const closeIcon = btn?.querySelector('.close-icon');
+
+    if (!btn || !menu) return;
+
+    // Remove old listeners to prevent duplicates on view transition
+    const cloneBtn = btn.cloneNode(true);
+    btn.parentNode?.replaceChild(cloneBtn, btn);
+
+    cloneBtn.addEventListener('click', () => {
+      // Toggle transition classes for sliding effect
+      menu.classList.toggle('opacity-0');
+      menu.classList.toggle('pointer-events-none');
+      menu.classList.toggle('-translate-y-12');
+      
+      menu.classList.toggle('opacity-100');
+      menu.classList.toggle('pointer-events-auto');
+      menu.classList.toggle('translate-y-0');
+      
+      document.body.classList.toggle('overflow-hidden'); // Prevent scrolling while menu is open
+
+      menuIcon?.classList.toggle('hidden');
+      closeIcon?.classList.toggle('hidden');
+    });
+  }
+
+  setupMobileMenu();
+  document.addEventListener('astro:page-load', setupMobileMenu);
+</script>

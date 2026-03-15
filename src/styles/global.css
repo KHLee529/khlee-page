@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Pacifico&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-primary: var(--color-primary);
+  --color-text-base: var(--color-text-base);
+  --color-text-muted: var(--color-text-muted);
+  --color-bg-base: var(--color-bg-base);
+  --color-bg-subtle: var(--color-bg-subtle);
+  --color-border-base: var(--color-border-base);
+  --font-sans: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', ui-sans-serif, system-ui, sans-serif;
+
+  /* Shiki Variables */
+  --astro-code-foreground: var(--astro-code-foreground);
+  --astro-code-background: var(--astro-code-background);
+  --astro-code-token-constant: var(--astro-code-token-constant);
+  --astro-code-token-string: var(--astro-code-token-string);
+  --astro-code-token-comment: var(--astro-code-token-comment);
+  --astro-code-token-keyword: var(--astro-code-token-keyword);
+  --astro-code-token-parameter: var(--astro-code-token-parameter);
+  --astro-code-token-function: var(--astro-code-token-function);
+  --astro-code-token-string-expression: var(--astro-code-token-string-expression);
+  --astro-code-token-punctuation: var(--astro-code-token-punctuation);
+  --astro-code-token-link: var(--astro-code-token-link);
+}
+
+@layer base {
+  :root {
+    /* Light Theme */
+    --color-primary: #2563eb;
+    --color-text-base: #0f172a;
+    --color-text-muted: #475569;
+    --color-bg-base: #ffffff;
+    --color-bg-subtle: #f8fafc;
+    --color-border-base: #e2e8f0;
+
+    /* Code Block Theme */
+    --color-code-bg: #f3f4f6;
+    --color-code-text: #111827;
+    --color-code-border: #e5e7eb;
+
+    /* Shiki Syntax Highlighting (Light) */
+    --astro-code-foreground: var(--color-code-text);
+    --astro-code-background: var(--color-code-bg);
+    --astro-code-token-constant: #0550ae;
+    --astro-code-token-string: #248046;
+    --astro-code-token-comment: #6a737d;
+    --astro-code-token-keyword: #cf222e;
+    --astro-code-token-parameter: #24292f;
+    --astro-code-token-function: #8250df;
+    --astro-code-token-string-expression: #248046;
+    --astro-code-token-punctuation: #24292f;
+    --astro-code-token-link: #0550ae;
+  }
+
+  :root[data-theme="dark"] {
+    /* Dark Theme (Dark Blue Base #040710) */
+    --color-primary: #60a5fa;
+    --color-text-base: #f8fafc;
+    --color-text-muted: #94a3b8;
+    --color-bg-base: #040710;
+    --color-bg-subtle: #0f172a;
+    --color-border-base: #1e293b;
+
+    /* Code Block Theme */
+    --color-code-bg: #0b1121;
+    --color-code-text: #f1f5f9;
+    --color-code-border: #1e293b;
+
+    /* Shiki Syntax Highlighting (Dark) */
+    --astro-code-foreground: var(--color-code-text);
+    --astro-code-background: var(--color-code-bg);
+    --astro-code-token-constant: #79c0ff;
+    --astro-code-token-string: #7ee787;
+    --astro-code-token-comment: #8b949e;
+    --astro-code-token-keyword: #ff7b72;
+    --astro-code-token-parameter: #c9d1d9;
+    --astro-code-token-function: #d2a8ff;
+    --astro-code-token-string-expression: #7ee787;
+    --astro-code-token-punctuation: #c9d1d9;
+    --astro-code-token-link: #79c0ff;
+  }
+
+  :root[data-theme="paper"] {
+    /* Paper Theme (Base #F6F4EF) */
+    --color-primary: #d97706;
+    --color-text-base: #453831;
+    --color-text-muted: #78685e;
+    --color-bg-base: #f6f4ef;
+    --color-bg-subtle: #eae6db;
+    --color-border-base: #d2c8c0;
+
+    /* Code Block Theme */
+    --color-code-bg: #efede5;
+    --color-code-text: #453831;
+    --color-code-border: #d2c8c0;
+
+    /* Shiki Syntax Highlighting (Paper) */
+    --astro-code-foreground: var(--color-code-text);
+    --astro-code-background: var(--color-code-bg);
+    --astro-code-token-constant: #b45309;
+    --astro-code-token-string: #4d7c0f;
+    --astro-code-token-comment: #a8a29e;
+    --astro-code-token-keyword: #b91c1c;
+    --astro-code-token-parameter: #453831;
+    --astro-code-token-function: #ea580c;
+    --astro-code-token-string-expression: #4d7c0f;
+    --astro-code-token-punctuation: #453831;
+    --astro-code-token-link: #b45309;
+  }
+
+  body {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-base);
+    font-family: var(--font-sans);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Force Shiki to respect our theme backgrounds */
+  div.prose pre.astro-code {
+    background-color: var(--astro-code-background) !important;
+    color: var(--astro-code-foreground) !important;
+    border: 1px solid var(--color-code-border) !important;
+    padding: 1.5rem !important;
+    border-radius: 0.75rem !important;
+    overflow-x: auto !important;
+    margin: 1.5rem 0 !important;
+    display: block !important;
+  }
+
+  /* Inline Code Refinement */
+  div.prose :not(pre) > code {
+    background-color: transparent !important;
+    color: var(--color-primary) !important;
+    font-weight: 700 !important;
+    padding: 0 !important;
+  }
+}
